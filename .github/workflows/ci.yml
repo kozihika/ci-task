@@ -1,0 +1,27 @@
+name: CI Process
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      
+      - name: Install dependencies
+        run: |
+          pip install ruff pytest mypy
+
+      - name: Run Ruff (授業内 - Linter)
+        run: ruff check .
+
+      - name: Run MyPy (授業外！ - Type Check)
+        run: mypy . --ignore-missing-imports
+
+      - name: Run pytest (授業内 - Testing)
+        run: pytest
